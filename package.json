@@ -1,0 +1,24 @@
+{
+  "name": "aac-insult",
+  "version": "1.0.0",
+  "description": "Interactive Symbol Utility & Learning Tool (InSULT) — Searchable AAC Symbol Reference PWA",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve -p 3000",
+    "dev": "serve -p 3000",
+    "deploy": "powershell.exe -ExecutionPolicy Bypass -File ./scripts/deploy-lab.ps1"
+  },
+  "keywords": [
+    "aac",
+    "minspeak",
+    "unity84",
+    "assistive-technology",
+    "pwa",
+    "symbol-reference"
+  ],
+  "author": "Kevin Williams <llslim@gmail.com>",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}

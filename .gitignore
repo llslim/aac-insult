@@ -1,0 +1,4 @@
+node_modules/
+deploy-package.tar.gz
+.DS_Store
+Thumbs.db

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-hidden="true">
+
+    <circle cx="50" cy="44" r="26" fill="#818cf8" stroke="#4f46e5" stroke-width="3"/>
+    <ellipse cx="42" cy="36" rx="7" ry="4" fill="#e0e7ff" opacity="0.7"/>
+    <polygon points="32,70 68,70 76,86 24,86" fill="#475569"/>
+    <polygon points="78,14 80,20 86,20 81,24 83,30 78,26 73,30 75,24 70,20 76,20" fill="#facc15"/>
+</svg>

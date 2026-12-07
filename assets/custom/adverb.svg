@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-hidden="true">
+
+    <polygon points="56,14 26,54 48,54 40,86 74,44 52,44" fill="#facc15" stroke="#ca8a04" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="60" y="64" width="30" height="20" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="75" y="79" font-size="13" font-weight="900" font-family="sans-serif" text-anchor="middle" fill="#38bdf8">-ly</text>
+</svg>

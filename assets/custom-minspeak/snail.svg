@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-hidden="true">
+
+    <path d="M16 74 L84 74 C84 60, 70 58, 66 64 L22 64 Z" fill="#fde68a" stroke="#78350f" stroke-width="2.5"/>
+    <circle cx="48" cy="48" r="20" fill="#b45309" stroke="#451a03" stroke-width="3"/>
+    <circle cx="48" cy="48" r="10" fill="none" stroke="#fde68a" stroke-width="3"/>
+    <text x="16" y="34" font-size="20" font-weight="900" font-family="sans-serif" fill="#dc2626">S</text>
+</svg>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Help Guide — InSULT (Interactive Symbol Utility &amp; Learning Tool)</title>
+  <meta name="description" content="User guide and accessibility documentation for the Interactive Symbol Utility & Learning Tool (InSULT).">
+  <meta name="theme-color" content="#00a3e0">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body data-theme="light">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="app-header" role="banner">
+    <div class="logo-group">
+      <span class="logo-badge" aria-hidden="true">📖</span>
+      <h1 class="app-title">InSULT</h1>
+    </div>
+
+    <div class="header-controls">
+      <button id="btn-help-theme" class="icon-btn" type="button" aria-label="Toggle Light and Dark Mode">
+        🌙 <span class="hide-mobile">Dark</span>
+      </button>
+      <button id="btn-help-contrast" class="icon-btn" type="button" aria-label="Toggle High Contrast Mode">
+        🌓 <span class="hide-mobile">Contrast</span>
+      </button>
+      <a href="index.html" class="icon-btn" style="text-decoration: none;">
+        ← Back to Symbol Reference
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content" role="main" class="help-main" tabindex="-1">
+
+    <section class="game-card help-section" aria-labelledby="help-title">
+      <h2 id="help-title" class="help-h2">Interactive Symbol Utility &amp; Learning Tool (InSULT)</h2>
+      <p class="help-intro">
+        <strong>InSULT</strong> is a searchable, offline-ready AAC symbol reference for exploring symbol families, parts of speech, grammar codes, and semantic rationales.
+      </p>
+    </section>
+
+    <section class="game-card help-section" aria-labelledby="using-title">
+      <h2 id="using-title" class="help-h2">1. Browsing &amp; Searching Symbols</h2>
+      <ul class="help-list">
+        <li>
+          <strong>Chart Key:</strong> Expand or collapse the <strong>Chart Key</strong> at the top of the page to view color-coded parts of speech (<strong>Green = Verb</strong>, <strong>Blue = Adjective / -ly Adverb</strong>, <strong>Orange = Noun</strong>) and <strong>HVIDCPQA</strong> grammar codes (<strong>H</strong> Helping Verbs, <strong>I</strong> Interjections, <strong>D</strong> Determiners, <strong>C</strong> Conjunctions, <strong>P</strong> Prepositions, <strong>Q</strong> Questions, <strong>A</strong> Adverb). Words in <strong>bold</strong> represent the primary word for each symbol.
+        </li>
+        <li>
+          <strong>Switch Symbol Sets:</strong> Use the first dropdown to switch between <em>Minspeak Unity® 84 Symbols</em>, <em>Custom Handcrafted Minspeak SVGs</em>, <em>LL Slim Vindicator Icons</em>, <em>Thanksgiving Theme Icons</em>, and <em>Christmas / Hanukkah / Kwanzaa</em>.
+        </li>
+        <li>
+          <strong>Filter by Category:</strong> Use the <strong>All Categories</strong> dropdown to narrow results to a specific semantic group.
+        </li>
+        <li>
+          <strong>Instant Search:</strong> Type any symbol name, verb, adjective, noun, grammar code, or rationale keyword into the search box—the card grid and result count pill update immediately.
+        </li>
+      </ul>
+    </section>
+
+    <section class="game-card help-section" aria-labelledby="a11y-title">
+      <h2 id="a11y-title" class="help-h2">2. Display &amp; Accessibility</h2>
+      <ul class="help-list">
+        <li>
+          <strong>☀️ Light / 🌙 Dark Mode:</strong> Defaults to PRC-Saltillo Light Mode. Click the theme toggle in the top header to switch between Light and Dark themes.
+        </li>
+        <li>
+          <strong>🌓 Contrast:</strong> Toggles <strong>High Contrast Mode</strong> (pure black background, pure white text, and high-visibility borders).
+        </li>
+        <li>
+          <strong>Keyboard &amp; Screen Reader Support:</strong> Includes a <strong>Skip to main content</strong> link, semantic landmarks, live result count updates (<code>aria-live="polite"</code>), and descriptive <code>alt</code> text on symbol thumbnails.
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('btn-help-theme');
+    function applyHelpTheme(theme) {
+      const isLight = theme === 'light';
+      document.body.setAttribute('data-theme', isLight ? 'light' : 'dark');
+      if (themeBtn) {
+        themeBtn.innerHTML = isLight
+          ? '🌙 <span class="hide-mobile">Dark</span>'
+          : '☀️ <span class="hide-mobile">Light</span>';
+      }
+    }
+    try { applyHelpTheme(localStorage.getItem('insult-theme') || 'light'); } catch {}
+
+    themeBtn?.addEventListener('click', () => {
+      const next = document.body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      applyHelpTheme(next);
+      try { localStorage.setItem('insult-theme', next); } catch {}
+    });
+
+    document.getElementById('btn-help-contrast')?.addEventListener('click', () => {
+      const isHigh = document.body.getAttribute('data-contrast') === 'high';
+      document.body.setAttribute('data-contrast', isHigh ? 'normal' : 'high');
+    });
+  </script>
+</body>
+</html>

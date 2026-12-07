@@ -1,0 +1,17 @@
+{
+  "name": "Interactive Symbol Utility & Learning Tool (InSULT)",
+  "short_name": "InSULT",
+  "description": "Searchable AAC Symbol Reference, Chart Key, and Linguistic Rationales",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#00a3e0",
+  "theme_color": "#00a3e0",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%2300a3e0'/><text x='50' y='65' font-size='45' text-anchor='middle' fill='%23ffffff'>📖</text></svg>",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

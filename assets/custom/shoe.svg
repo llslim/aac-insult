@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-hidden="true">
+
+    <ellipse cx="34" cy="60" rx="10" ry="16" fill="#38bdf8"/>
+    <circle cx="24" cy="38" r="4" fill="#38bdf8"/><circle cx="34" cy="34" r="4" fill="#38bdf8"/><circle cx="44" cy="38" r="4" fill="#38bdf8"/>
+    <ellipse cx="66" cy="52" rx="10" ry="16" fill="#4ade80"/>
+    <circle cx="56" cy="30" r="4" fill="#4ade80"/><circle cx="66" cy="26" r="4" fill="#4ade80"/><circle cx="76" cy="30" r="4" fill="#4ade80"/>
+</svg>

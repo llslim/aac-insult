@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-hidden="true">
+
+    <path d="M50 32 C34 22, 18 34, 22 58 C26 78, 42 84, 50 80 C58 84, 74 78, 78 58 C82 34, 66 22, 50 32 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/>
+    <path d="M50 30 Q58 18 66 22 Q58 32 50 30 Z" fill="#22c55e"/>
+    <text x="14" y="34" font-size="20" font-weight="900" font-family="sans-serif" fill="#dc2626">A</text>
+</svg>

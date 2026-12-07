@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>InSULT — Interactive Symbol Utility &amp; Learning Tool</title>
+  <meta name="description" content="Interactive Symbol Utility & Learning Tool (InSULT): searchable AAC symbol reference, parts-of-speech key, and linguistic rationales.">
+  <meta name="theme-color" content="#00a3e0">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body data-theme="light">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="app-header" role="banner">
+    <div class="logo-group">
+      <span class="logo-badge" aria-hidden="true">📖</span>
+      <h1 class="app-title">InSULT <span class="hide-mobile" style="font-weight: 600; font-size: 0.9rem;">• Symbol Reference</span></h1>
+    </div>
+
+    <div class="header-controls">
+      <button id="btn-ref-theme" class="icon-btn" type="button" aria-label="Toggle Light and Dark Mode">
+        🌙 <span class="hide-mobile">Dark</span>
+      </button>
+      <button id="btn-ref-contrast" class="icon-btn" type="button" aria-label="Toggle High Contrast Mode">
+        🌓 <span class="hide-mobile">Contrast</span>
+      </button>
+      <a href="help.html" class="icon-btn" style="text-decoration: none;" aria-label="Open Help Guide">
+        ❓ <span class="hide-mobile">Help</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content" role="main" class="help-main ref-main" tabindex="-1">
+
+    <!-- Chart Key Card -->
+    <section class="game-card help-section ref-key-card" aria-labelledby="smart-key-title">
+      <details open class="ref-key-details">
+        <summary class="ref-key-summary">
+          <h2 id="smart-key-title" class="help-h2" style="margin-bottom: 0;">Chart Key</h2>
+          <span class="ref-key-hint">Bold words = primary verb, adjective, or noun</span>
+        </summary>
+        <div class="ref-key-groups">
+          <div class="ref-key-group">
+            <span class="ref-key-label">Parts of Speech</span>
+            <div class="smart-key-badges">
+              <span class="sk-badge sk-green">Verb = Green</span>
+              <span class="sk-badge sk-blue">Adjective (-ly Adverb) = Blue</span>
+              <span class="sk-badge sk-orange">Noun = Orange</span>
+            </div>
+          </div>
+          <div class="ref-key-group">
+            <span class="ref-key-label">Grammar Codes (HVIDCPQA)</span>
+            <div class="smart-key-badges">
+              <span class="sk-badge sk-gray"><strong>H</strong> Helping Verbs</span>
+              <span class="sk-badge sk-gray"><strong>I</strong> Interjections</span>
+              <span class="sk-badge sk-gray"><strong>D</strong> Determiners</span>
+              <span class="sk-badge sk-gray"><strong>C</strong> Conjunctions</span>
+              <span class="sk-badge sk-gray"><strong>P</strong> Prepositions</span>
+              <span class="sk-badge sk-gray"><strong>Q</strong> Questions</span>
+              <span class="sk-badge sk-gray"><strong>A</strong> Adverb</span>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Searchable Symbol Families -->
+    <section class="game-card help-section" aria-labelledby="search-title">
+      <div class="ref-toolbar">
+        <div class="ref-toolbar-title">
+          <h2 id="search-title" class="help-h2" style="margin-bottom: 0;">Symbol Families</h2>
+          <span id="ref-count" class="ref-count-pill" aria-live="polite">0</span>
+        </div>
+        <div class="ref-toolbar-controls">
+          <select id="ref-db-select" class="form-control ref-select" aria-label="Select symbol set">
+            <option value="minspeak">Minspeak Unity® 84 Symbols</option>
+            <option value="custom-minspeak">Custom Handcrafted Minspeak SVGs</option>
+            <option value="vindicator">LL Slim Vindicator Icons</option>
+            <option value="thanksgiving">Thanksgiving Theme Icons</option>
+            <option value="winter-holidays">Christmas / Hanukkah / Kwanzaa</option>
+          </select>
+          <select id="ref-cat-select" class="form-control ref-select-cat" aria-label="Filter by category">
+            <option value="">All Categories</option>
+          </select>
+          <input type="search" id="ref-search" class="form-control ref-search-input" placeholder="Search symbol, verb, noun, code..." aria-label="Search symbol families">
+        </div>
+      </div>
+
+      <div id="ref-results" class="ref-grid">
+        <div class="ref-empty">Loading symbol families...</div>
+      </div>
+
+      <p class="ref-footer">
+        Interactive Symbol Utility &amp; Learning Tool (InSULT) • © 2026 PRC-Saltillo. Non-commercial reprint rights for clinical or personal use granted with inclusion of copyright notice. Commercial use is prohibited; may not be used for resale. DW 11022026
+      </p>
+    </section>
+
+  </main>
+
+  <script>
+    const refThemeBtn = document.getElementById('btn-ref-theme');
+    function applyRefTheme(theme) {
+      const isLight = theme === 'light';
+      document.body.setAttribute('data-theme', isLight ? 'light' : 'dark');
+      if (refThemeBtn) {
+        refThemeBtn.innerHTML = isLight
+          ? '🌙 <span class="hide-mobile">Dark</span>'
+          : '☀️ <span class="hide-mobile">Light</span>';
+      }
+    }
+    try { applyRefTheme(localStorage.getItem('insult-theme') || 'light'); } catch {}
+
+    refThemeBtn?.addEventListener('click', () => {
+      const next = document.body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      applyRefTheme(next);
+      try { localStorage.setItem('insult-theme', next); } catch {}
+    });
+
+    document.getElementById('btn-ref-contrast')?.addEventListener('click', () => {
+      const isHigh = document.body.getAttribute('data-contrast') === 'high';
+      document.body.setAttribute('data-contrast', isHigh ? 'normal' : 'high');
+    });
+
+    let allFamilies = [];
+    const resultsEl = document.getElementById('ref-results');
+    const countEl = document.getElementById('ref-count');
+    const searchEl = document.getElementById('ref-search');
+    const dbSelectEl = document.getElementById('ref-db-select');
+    const catSelectEl = document.getElementById('ref-cat-select');
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function populateCategories(rows) {
+      if (!catSelectEl) return;
+      const categories = Array.from(new Set(rows.map(s => s.category).filter(Boolean))).sort();
+      catSelectEl.innerHTML = '<option value="">All Categories</option>' +
+        categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+    }
+
+    function applyFilter() {
+      const q = (searchEl?.value || '').trim().toLowerCase();
+      const cat = catSelectEl?.value || '';
+
+      const filtered = allFamilies.filter(s => {
+        if (cat && s.category !== cat) return false;
+        if (!q) return true;
+        return `${s.symbol_name || ''} ${s.verbs || ''} ${s.adjs || ''} ${s.nouns || ''} ${s.hidcpqa || ''} ${s.category || ''} ${s.rationale || ''}`
+          .toLowerCase()
+          .includes(q);
+      });
+      renderFamilies(filtered);
+    }
+
+    function loadDatabase(packKey) {
+      const jsonUrl = packKey === 'vindicator'
+        ? 'data/custom_icons.json'
+        : packKey === 'thanksgiving'
+          ? 'data/thanksgiving.json'
+          : packKey === 'winter-holidays'
+            ? 'data/winter_holidays.json'
+            : 'data/unity84.json';
+      fetch(jsonUrl)
+        .then(r => r.json())
+        .then(data => {
+          const rows = data.symbol_families || [];
+          allFamilies = packKey === 'custom-minspeak'
+            ? rows.map(s => ({
+                ...s,
+                image_path: s.image_path
+                  ? s.image_path.replace('assets/minspeak/', 'assets/custom-minspeak/').replace('.png', '.svg')
+                  : s.image_path
+              }))
+            : rows;
+          populateCategories(allFamilies);
+          applyFilter();
+        })
+        .catch(() => {
+          resultsEl.innerHTML = `<div class="ref-empty" style="color: var(--wrong);">Could not load symbol reference.</div>`;
+        });
+    }
+
+    loadDatabase('minspeak');
+
+    dbSelectEl?.addEventListener('change', (e) => loadDatabase(e.target.value));
+    catSelectEl?.addEventListener('change', applyFilter);
+    searchEl?.addEventListener('input', applyFilter);
+
+    function renderFamilies(list) {
+      countEl.textContent = list.length;
+      if (list.length === 0) {
+        resultsEl.innerHTML = '<div class="ref-empty">No matching symbol families found.</div>';
+        return;
+      }
+      resultsEl.innerHTML = list.map(s => {
+        const metaParts = [s.category || 'General'];
+        if (s.page !== undefined && s.page !== null && s.page !== '') {
+          metaParts.push(`p.${s.page}`);
+        }
+        return `
+          <article class="ref-card">
+            <div class="ref-card-head">
+              <div class="ref-card-identity">
+                ${s.image_path ? `<img src="${escapeHtml(s.image_path)}" alt="${escapeHtml(s.symbol_name)}" class="ref-thumb" loading="lazy" />` : ''}
+                <strong class="ref-symbol-name">${escapeHtml(s.symbol_name)}</strong>
+              </div>
+              <span class="ref-cat">${escapeHtml(metaParts.join(' • '))}</span>
+            </div>
+            <div class="ref-pos">
+              ${s.verbs ? `<div class="ref-pos-row"><span class="pos-tag sk-green">V</span><span>${escapeHtml(s.verbs)}</span></div>` : ''}
+              ${s.adjs ? `<div class="ref-pos-row"><span class="pos-tag sk-blue">ADJ</span><span>${escapeHtml(s.adjs)}</span></div>` : ''}
+              ${s.nouns ? `<div class="ref-pos-row"><span class="pos-tag sk-orange">N</span><span>${escapeHtml(s.nouns)}</span></div>` : ''}
+              ${s.hidcpqa ? `<div class="ref-pos-row"><span class="pos-tag sk-gray">CODE</span><span>${escapeHtml(s.hidcpqa)}</span></div>` : ''}
+            </div>
+            ${s.rationale ? `<p class="ref-rationale">${escapeHtml(s.rationale)}</p>` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
